@@ -8,17 +8,21 @@ import { Icon } from '../components/Icon'
 
 interface Props {
   testId: number
+  onBack: () => void
   onStartQuiz: () => void
 }
 
 const letter = (i: number): string => String.fromCharCode(65 + i)
 
-export function TestDetail({ testId, onStartQuiz }: Props): JSX.Element {
+export function TestDetail({ testId, onBack, onStartQuiz }: Props): JSX.Element {
   const [questions, setQuestions] = useState<Question[]>([])
+  const [name, setName] = useState('')
   const [tab, setTab] = useState<'bulk' | 'moodle' | 'json'>('bulk')
 
   async function refresh(): Promise<void> {
     setQuestions(await window.api.listQuestions(testId))
+    const tests = await window.api.listTests()
+    setName(tests.find((t) => t.id === testId)?.name ?? 'Test')
   }
 
   useEffect(() => {
@@ -38,9 +42,13 @@ export function TestDetail({ testId, onStartQuiz }: Props): JSX.Element {
 
   return (
     <div>
-      <div className="row" style={{ marginBottom: 12 }}>
-        <div style={{ flex: 1 }} className="muted">
-          {questions.length} pytań w teście
+      <button className="linkback" onClick={onBack}>
+        ← Testy
+      </button>
+      <div className="row" style={{ margin: '6px 0 24px', alignItems: 'flex-end' }}>
+        <div style={{ flex: 1 }}>
+          <h1 className="page-title">{name}</h1>
+          <div className="muted">{questions.length} pytań</div>
         </div>
         <button className="primary" onClick={onStartQuiz} disabled={questions.length === 0}>
           <Icon name="play" size={16} />

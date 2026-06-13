@@ -35,6 +35,9 @@ export function TestList({ onOpen }: Props): JSX.Element {
 
   return (
     <div>
+      <h1 className="page-title">Testy</h1>
+      <div className="page-sub">Twórz testy, dodawaj pytania i ucz się.</div>
+
       <div className="card">
         <div className="section-title" style={{ marginTop: 0 }}>
           Nowy test

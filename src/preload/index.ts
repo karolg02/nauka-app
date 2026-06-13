@@ -20,6 +20,17 @@ const api = {
     const listener = (_e: unknown, text: string): void => cb(text)
     ipcRenderer.on('clip:new', listener)
     return () => ipcRenderer.removeListener('clip:new', listener)
+  },
+
+  // Kontrolki wlasnego paska okna.
+  minimizeWindow: (): Promise<void> => ipcRenderer.invoke('window:minimize'),
+  toggleMaximizeWindow: (): Promise<boolean> => ipcRenderer.invoke('window:toggleMaximize'),
+  closeWindow: (): Promise<void> => ipcRenderer.invoke('window:close'),
+  isWindowMaximized: (): Promise<boolean> => ipcRenderer.invoke('window:isMaximized'),
+  onWindowMaximized: (cb: (maximized: boolean) => void): (() => void) => {
+    const listener = (_e: unknown, v: boolean): void => cb(v)
+    ipcRenderer.on('window:maximized', listener)
+    return () => ipcRenderer.removeListener('window:maximized', listener)
   }
 }
 

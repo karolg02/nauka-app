@@ -31,6 +31,9 @@ export function AnswerSearch(): JSX.Element {
 
   return (
     <div>
+      <h1 className="page-title">Szukaj odpowiedzi</h1>
+      <div className="page-sub">Wyszukaj zapisane pytanie i zobacz poprawną odpowiedź.</div>
+
       <div className="card">
         <div className="section-title" style={{ marginTop: 0 }}>
           Wyszukaj odpowiedź

@@ -1,4 +1,4 @@
-import { ipcMain, clipboard, WebContents } from 'electron'
+import { ipcMain, clipboard, BrowserWindow, WebContents } from 'electron'
 import * as db from './db'
 import type { NewQuestion } from '../shared/types'
 
@@ -37,4 +37,22 @@ export function registerIpc(): void {
 
   ipcMain.handle('clip:start', (e) => startClipboard(e.sender))
   ipcMain.handle('clip:stop', () => stopClipboard())
+
+  // Kontrolki wlasnego paska okna.
+  ipcMain.handle('window:minimize', (e) => BrowserWindow.fromWebContents(e.sender)?.minimize())
+  ipcMain.handle('window:toggleMaximize', (e) => {
+    const w = BrowserWindow.fromWebContents(e.sender)
+    if (!w) return false
+    if (w.isMaximized()) {
+      w.unmaximize()
+      return false
+    }
+    w.maximize()
+    return true
+  })
+  ipcMain.handle('window:close', (e) => BrowserWindow.fromWebContents(e.sender)?.close())
+  ipcMain.handle(
+    'window:isMaximized',
+    (e) => BrowserWindow.fromWebContents(e.sender)?.isMaximized() ?? false
+  )
 }
