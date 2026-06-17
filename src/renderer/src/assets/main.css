@@ -392,12 +392,13 @@ textarea {
   gap: 12px;
   align-items: flex-start;
   text-align: left;
-  padding: 15px 16px;
-  min-height: 64px;
+  padding: var(--quiz-tile-pad, 18px);
+  min-height: var(--quiz-tile-h, 92px);
   background: var(--panel);
   border: 1px solid var(--border-strong);
   border-radius: 12px;
   font-weight: 500;
+  font-size: var(--quiz-font, 18px);
 }
 .tile:hover:not(:disabled) {
   border-color: var(--accent);
@@ -553,9 +554,18 @@ textarea {
 }
 .qtext {
   font-family: var(--serif);
-  font-size: 21px;
+  font-size: calc(var(--quiz-font, 18px) + 4px);
   font-weight: 600;
   line-height: 1.35;
+}
+
+.setting {
+  margin-bottom: 18px;
+}
+input[type='range'] {
+  width: 100%;
+  margin-top: 8px;
+  accent-color: var(--accent);
 }
 .result-big {
   font-family: var(--serif);
